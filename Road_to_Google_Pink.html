@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Pink aesthetic refresh */
+:root{
+  color-scheme:light;
+  --bg:#fff4f7;
+  --panel:#fffafb;
+  --ink:#49313b;
+  --ink-2:#987987;
+  --line:#f1d7e1;
+  --side:#6d4358;
+  --side-ink:#fff7fa;
+  --side-dim:#e4c4d2;
+  --yellow:#f8dce8;
+  --pink:#f3c4d8;
+  --green:#e4d5ed;
+  --blue:#d9e5f8;
+  --lilac:#e8d9f1;
+  --on-pastel:#553747;
+  --blob:rgba(112,65,88,.10);
+  --f-display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#241923;--panel:#30222d;--ink:#fff0f6;--ink-2:#d0aebe;
+  --line:#533b4b;--side:#1b1119;--side-ink:#fff0f6;--side-dim:#b994a8;
+  --yellow:#9a617d;--pink:#a76b8b;--green:#82708f;--blue:#687f9e;
+  --lilac:#8e739e;--on-pastel:#fff5f9;--blob:rgba(255,245,249,.12);
+  color-scheme:dark;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(246,202,220,.38),transparent 30%),
+    radial-gradient(ellipse at 92% 20%,rgba(226,211,241,.34),transparent 28%),
+    var(--bg);
+  color:var(--ink);
+}
+.page{max-width:1380px;gap:22px;padding-block:24px}
+.side{
+  background:linear-gradient(165deg,#81546b 0%,#603b52 100%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 18px 45px rgba(105,61,82,.16);
+}
+.brand i{background:#f8dce8;color:#603b52;border-radius:11px;box-shadow:0 4px 12px rgba(30,10,20,.12)}
+.brand b{letter-spacing:-.02em}
+.nav button{transition:background .2s ease,transform .2s ease}
+.nav button:hover{background:rgba(255,255,255,.12);transform:translateX(2px)}
+.nav button[aria-current="true"]{background:#fff0f5;color:#653e54;box-shadow:0 4px 14px rgba(25,10,18,.12)}
+.nav button[aria-current="true"] .n,.nav button[aria-current="true"] .pc{color:#653e54}
+.sync{
+  background:rgba(255,250,251,.82);border-color:var(--line);
+  color:var(--ink-2);backdrop-filter:blur(8px)
+}
+.card{
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 10px 28px rgba(117,71,92,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(117,71,92,.13)}
+.c-yellow{background:linear-gradient(145deg,#fbe4ec,#f6d5e2)}
+.c-pink{background:linear-gradient(145deg,#f6cddd,#efb9d0)}
+.c-green{background:linear-gradient(145deg,#eee3f3,#dfd0e9)}
+.c-blue{background:linear-gradient(145deg,#e5eafa,#d3def2)}
+.panel{
+  background:rgba(255,250,251,.9);
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(117,71,92,.055);
+  backdrop-filter:blur(8px);
+}
+.panel h2{color:#70485d}
+.mo{background:#fff5f8;border-color:var(--line)}
+.mo.now{background:linear-gradient(145deg,#f6d4e1,#f1c1d4);box-shadow:0 6px 18px rgba(181,112,145,.14)}
+.mo .tag{color:#a4778e}
+.mo .bar{background:#f0dce4}
+.mo .bar>i{background:#a45f7d}
+.mo.now .bar{background:rgba(112,65,88,.15)}
+.mo.now .bar>i{background:#70485d}
+.tools input,.tools select,.notes textarea{
+  background:#fff5f8;border:1px solid var(--line);border-radius:13px;
+}
+.tools input:focus,.tools select:focus,.notes textarea:focus{
+  outline:2px solid #e7b4ca;outline-offset:1px;
+}
+.it{
+  background:#fff6f9;border-color:#f0dce4;
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.it:hover{border-color:#d99ab5;transform:translateY(-1px);box-shadow:0 5px 14px rgba(117,71,92,.07)}
+.s1 .ck,.s1 .pill{background:#dce7f8;border-color:#dce7f8}
+.s2 .ck,.s2 .pill{background:#f8e5b8;border-color:#f8e5b8}
+.s3 .ck,.s3 .pill{background:#d9c8e8;border-color:#d9c8e8}
+.s3 .tx{ text-decoration-color:#a58aaf }
+.secbar .bar{background:#f0dce4}
+.secbar .bar>i{background:#bd7e9b}
+.notes textarea{min-height:110px}
+.foot{color:#a18494;text-align:center}
+::selection{background:#f1c4d7;color:#513344}
+@media(max-width:900px){
+  .page{padding-top:12px;gap:14px}
+  .side{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.nav button,.it{transition:none}
+}
+
+
+/* Baby-pink calendar + LeetCode-style consistency heatmap */
+.activity-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);gap:14px}
+.activity-panel{background:#fffafd;border:1px solid #f4dce6;border-radius:20px;padding:16px;min-width:0;box-shadow:0 8px 24px rgba(198,139,164,.07)}
+.activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.activity-head h3{font:700 17px var(--f-display);color:#71495d}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav button{border:1px solid #f0d6e1;background:#fff2f7;color:#865b70;border-radius:10px;width:30px;height:30px;cursor:pointer}
+.cal-nav button:hover{background:#f8dce8}
+#calMonth{font-size:13px;font-weight:700;color:#81576b;min-width:104px;text-align:center}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar .weekday{font-size:10px;color:#b08b9c;text-align:center;padding:3px 0}
+.calendar .day{border:1px solid transparent;background:#fff3f7;color:#79586a;border-radius:9px;min-height:34px;cursor:pointer;font-size:12px}
+.calendar .day:hover{border-color:#d99db7;background:#fce8f0}
+.calendar .day.out{visibility:hidden;pointer-events:none}
+.calendar .day.today{border-color:#c77f9f;font-weight:700}
+.calendar .day.studied{background:#e9bfd0;color:#633d52;font-weight:700}
+.calendar .day.selected{outline:2px solid #bd7897;outline-offset:1px}
+.calendar-note{font-size:11px;color:#a18494;margin:10px 0 0}
+.heat-wrap{overflow-x:auto;padding-bottom:4px}
+.heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;min-width:max-content}
+.heat-cell{width:12px;height:12px;border-radius:3px;background:#faedf2;border:1px solid #f5e2e9}
+.heat-cell.l1{background:#f4dce6;border-color:#f4dce6}
+.heat-cell.l2{background:#eabed0;border-color:#eabed0}
+.heat-cell.l3{background:#d995b2;border-color:#d995b2}
+.heat-cell.l4{background:#bd7194;border-color:#bd7194}
+.heat-months{display:flex;gap:0;justify-content:space-between;color:#b08b9c;font-size:10px;margin:0 0 6px;padding-left:2px}
+.heat-legend{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:10px;color:#a18494;margin-top:10px}
+.heat-legend .heat-cell{display:inline-block}
+.activity-summary{font-size:12px;color:#9a7789;margin-top:8px}
+@media(max-width:760px){.activity-grid{grid-template-columns:minmax(0,1fr)}.activity-panel{padding:14px}}
+
+</style></head><body>
+<title>Road to Google</title>
+<meta name="claude:search" content="A personal study dashboard for tracking a 203-item AI and machine learning skill checklist across 14 sections, with a countdown to November 2027, a month-by-month study plan, a daily streak and notes. Pastel cream dashboard with a dark sidebar. Also called a skill tracker, study planner or internship roadmap.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: dark sidebar of 14 skill areas beside a cream board of pastel cards (countdown, progress, streak), a 12-month plan strip, then the checklist. */
+:root{
+  --bg:#F1EBDD; --panel:#FBF8F1; --ink:#1B1A16; --ink-2:#5E5A4E; --line:#DDD5C2;
+  --side:#15140F; --side-ink:#EDE7D8; --side-dim:#8E8878;
+  --yellow:#F0D567; --pink:#F2B9D3; --green:#B8CE86; --blue:#A8C8EE; --lilac:#CBB8EC;
+  --on-pastel:#1B1A16; --blob:rgba(27,26,22,.12);
+  --f-display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12110D; --panel:#1C1B15; --ink:#F1EBDD; --ink-2:#A8A292; --line:#2F2D24;
+  --side:#0A0A07; --side-ink:#EDE7D8; --side-dim:#7C7767;
+  --yellow:#D9BD4B; --pink:#D99CBA; --green:#9DB46C; --blue:#86AAD6; --lilac:#AE9AD4;
+  --on-pastel:#14130F; --blob:rgba(20,19,15,.16); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12110D; --panel:#1C1B15; --ink:#F1EBDD; --ink-2:#A8A292; --line:#2F2D24;
+  --side:#0A0A07; --side-ink:#EDE7D8; --side-dim:#7C7767;
+  --yellow:#D9BD4B; --pink:#D99CBA; --green:#9DB46C; --blue:#86AAD6; --lilac:#AE9AD4;
+  --on-pastel:#14130F; --blob:rgba(20,19,15,.16); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.page{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* sidebar */
+.side{background:var(--side);color:var(--side-ink);border-radius:22px;padding:20px 12px;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 16px}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--yellow);display:grid;place-items:center;font-style:normal;font-family:var(--f-display);font-weight:700;color:#1B1A16}
+.brand b{font-family:var(--f-display);font-size:17px}
+.side .cap{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--side-dim);padding:6px 10px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;font-size:13.5px;color:var(--side-ink)}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button[aria-current="true"]{background:var(--side-ink);color:#15140F}
+.nav button:focus-visible{outline:2px solid var(--yellow)}
+.nav .n{font-size:11px;color:var(--side-dim);font-variant-numeric:tabular-nums}
+.nav button[aria-current="true"] .n{color:#15140F}
+.nav .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .pc{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--side-dim)}
+.nav button[aria-current="true"] .pc{color:#15140F}
+
+/* main */
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(26px,4vw,38px);line-height:1.1}
+.top p{margin:6px 0 0;color:var(--ink-2);max-width:60ch}
+.sync{font-size:12.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{position:relative;overflow:hidden;border-radius:22px;padding:18px;color:var(--on-pastel);min-height:170px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:13px;font-weight:700;font-family:var(--f-body);letter-spacing:.02em}
+.card .big{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.card .sub{font-size:13px;opacity:.8}
+.card svg.blob{position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;fill:var(--blob);pointer-events:none}
+.c-yellow{background:var(--yellow)} .c-pink{background:var(--pink)} .c-green{background:var(--green)} .c-blue{background:var(--blue)}
+.bar{height:10px;border-radius:99px;background:rgba(20,19,15,.16);overflow:hidden;margin-top:auto;position:relative;z-index:1}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--on-pastel);transition:width .3s}
+.split{display:flex;flex-direction:column;gap:6px;margin-top:6px;position:relative;z-index:1}
+.split div{display:flex;justify-content:space-between;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px;margin-top:auto;position:relative;z-index:1}
+.dots i{flex:1;max-width:16px;height:26px;border-radius:6px;background:rgba(20,19,15,.16)}
+.dots i.on{background:var(--on-pastel)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;min-width:0}
+.panel>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.panel h2{font-size:21px}
+.hint{font-size:13px;color:var(--ink-2)}
+
+/* plan */
+.plan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.mo{scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.mo.now{background:var(--yellow);border-color:transparent;color:var(--on-pastel)}
+.mo .m{font-family:var(--f-display);font-weight:700;font-size:16px}
+.mo .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.mo.now .tag{color:var(--on-pastel);opacity:.75}
+.mo ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.mo li button{all:unset;cursor:pointer;display:block;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.mo li button:hover{text-decoration-color:currentColor}
+.mo li button:focus-visible{outline:2px solid var(--ink)}
+.mo .bar{margin-top:6px}
+.mo .bar>i{background:var(--ink)}
+.mo.now .bar>i{background:var(--on-pastel)}
+.mo .bar{background:var(--line)}
+.mo.now .bar{background:rgba(20,19,15,.18)}
+.dsa{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+
+/* checklist */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input,.tools select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.tools input{flex:1 1 200px}
+.secbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.secbar .bar{flex:1;margin:0;background:var(--line)}
+.secbar .bar>i{background:var(--ink)}
+.secbar span{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.it{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.it:hover{border-color:var(--ink-2)}
+.it:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.it .ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--ink-2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--on-pastel)}
+.it .tx{overflow-wrap:anywhere}
+.it .sec{display:block;font-size:11.5px;color:var(--ink-2)}
+.pill{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.s1 .ck{background:var(--blue);border-color:var(--blue)} .s1 .pill{background:var(--blue);border-color:var(--blue);color:var(--on-pastel)}
+.s2 .ck{background:var(--yellow);border-color:var(--yellow)} .s2 .pill{background:var(--yellow);border-color:var(--yellow);color:var(--on-pastel)}
+.s3 .ck{background:var(--green);border-color:var(--green)} .s3 .pill{background:var(--green);border-color:var(--green);color:var(--on-pastel)}
+.s3 .tx{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.empty{color:var(--ink-2);padding:14px 2px}
+.notes{margin-top:14px}
+.notes label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.notes textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.foot{font-size:12.5px;color:var(--ink-2);padding:2px 4px 10px}
+
+@media (max-width:900px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none;padding:14px 10px}
+  .side .cap{display:none}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .nav button{flex:0 0 auto;grid-template-columns:auto auto auto}
+  .nav .t{max-width:150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="page">
+  <aside class="side" aria-label="Skill areas">
+    <div class="brand"><i>G</i><b>Road to Google</b></div>
+    <div class="cap">Skill areas</div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1 id="greet">Hello</h1>
+        <p id="lead"></p>
+      </div>
+      <div class="sync" id="sync" role="status">Loading…</div>
+    </div>
+
+    <section class="cards" aria-label="Summary">
+      <article class="card c-yellow">
+        <h3>Time to November 2027</h3>
+        <div class="big" id="days">–</div>
+        <div class="sub" id="daysSub"></div>
+        <svg class="blob" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l12 26 28 4-20 20 5 28-25-14-25 14 5-28L10 34l28-4z"/></svg>
+      </article>
+      <article class="card c-blue">
+        <h3>Skills completed</h3>
+        <div class="big" id="pct">0%</div>
+        <div class="sub" id="pctSub"></div>
+        <div class="bar" aria-hidden="true"><i id="pctBar" style="width:0"></i></div>
+        <svg class="blob" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/></svg>
+      </article>
+      <article class="card c-pink">
+        <h3>Where everything stands</h3>
+        <div class="split" id="split"></div>
+        <svg class="blob" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90C10 60 4 34 24 20c12-8 22-2 26 8 4-10 14-16 26-8 20 14 14 40-26 70z"/></svg>
+      </article>
+      <article class="card c-green">
+        <h3>Study streak</h3>
+        <div class="big" id="streak">0</div>
+        <div class="sub" id="streakSub">days in a row</div>
+        <div class="dots" id="dots" aria-label="Last 14 days"></div>
+      </article>
+    </section>
+
+
+    <section class="activity-grid" aria-label="Study calendar and consistency">
+      <article class="activity-panel">
+        <div class="activity-head">
+          <h3>🌷 Study calendar</h3>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+            <span id="calMonth"></span>
+            <button type="button" id="calNext" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="calendar-note">Tap a date to mark or unmark a study day.</p>
+      </article>
+      <article class="activity-panel">
+        <div class="activity-head">
+          <h3>🎀 Consistency map</h3>
+          <span class="hint">Last 12 months</span>
+        </div>
+        <div class="heat-months" id="heatMonths"></div>
+        <div class="heat-wrap"><div class="heatmap" id="heatmap" aria-label="Study activity heatmap"></div></div>
+        <div class="heat-legend">
+          <span>Less</span><i class="heat-cell"></i><i class="heat-cell l1"></i><i class="heat-cell l2"></i><i class="heat-cell l3"></i><i class="heat-cell l4"></i><span>More</span>
+        </div>
+        <div class="activity-summary" id="heatSummary"></div>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="planH">
+      <header><h2 id="planH">December 2026 to November 2027</h2><span class="hint">Suggested pacing. Select a skill area to open it.</span></header>
+      <div class="plan" id="plan"></div>
+      <p class="dsa">Data structures and algorithms run all year alongside the plan: aim for 3 to 5 problems a week from Month 2 onward.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="listH">
+      <header><h2 id="listH">Skills</h2><span class="hint">Select a skill to move it: not started, learning, practicing, done.</span></header>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search all 14 areas" aria-label="Search skills">
+        <select id="f" aria-label="Filter by status">
+          <option value="-1">All statuses</option><option value="0">Not started</option><option value="1">Learning</option><option value="2">Practicing</option><option value="3">Done</option>
+        </select>
+      </div>
+      <div class="secbar"><h3 id="secName" style="font-size:18px"></h3><div class="bar"><i id="secBar" style="width:0"></i></div><span id="secCount"></span></div>
+      <ul class="items" id="items"></ul>
+      <div class="empty" id="empty" hidden>Nothing matches. Clear the search or pick another status.</div>
+      <div class="notes">
+        <label for="note">Notes for this area (resources, projects, what to revisit)</label>
+        <textarea id="note" placeholder="Course links, project ideas, weak spots…"></textarea>
+      </div>
+    </section>
+    <div class="foot">Your progress, calendar and study heatmap are saved in this browser on this device.</div>
+  </main>
+</div>
+
+<script>
+const SECTIONS=[
+["Python & Programming Foundations","Python",["Python fundamentals, data types and control flow","Functions, decorators and generators","OOP and advanced Python","Exception handling and file handling","Iterators, context managers and comprehensions","Modules, packages and virtual environments","Type hints and clean code","Debugging and logging","Memory management and Python internals","Asynchronous programming and concurrency","Unit testing with pytest","Working with APIs and JSON"]],
+["Mathematics for AI/ML","Math",["Linear algebra: vectors, matrices and tensors","Matrix multiplication and transformations","Eigenvalues and eigenvectors","Vector spaces and matrix decomposition","Calculus: derivatives and partial derivatives","Chain rule and gradients","Gradient descent mathematics","Probability theory","Conditional probability and Bayes theorem","Random variables and probability distributions","Expectation, variance and covariance","Statistical inference and hypothesis testing","Descriptive and inferential statistics","Optimisation fundamentals"]],
+["Data Structures & Algorithms","DSA",["Arrays and strings","Hash maps and sets","Two pointers and sliding window","Stacks and queues","Linked lists","Trees and binary search trees","Heaps and priority queues","Graphs and graph traversal","Recursion and backtracking","Binary search","Sorting and searching","Dynamic programming fundamentals","Time and space complexity"]],
+["Data Science & Data Engineering","Data",["NumPy","Pandas","Matplotlib and Seaborn","SQL: joins, grouping and subqueries","Advanced SQL and window functions","Data collection and APIs","Web scraping fundamentals","Data cleaning and preprocessing","Exploratory Data Analysis","Missing value treatment","Outlier detection and treatment","Feature engineering","Feature selection","Data pipelines and ETL","Data validation and data quality","Handling large datasets"]],
+["Classical Machine Learning","Classical ML",["Supervised and unsupervised learning","Linear Regression","Polynomial Regression","Regularisation: Ridge, Lasso and Elastic Net","Logistic Regression","K-Nearest Neighbours","Naive Bayes","Decision Trees","Random Forest","Gradient Boosting","XGBoost, LightGBM and CatBoost","Support Vector Machines","K-Means clustering","Hierarchical clustering","DBSCAN","PCA and dimensionality reduction","Anomaly detection","Ensemble learning","Bias-variance trade-off","Overfitting and underfitting","Cross-validation","Hyperparameter optimisation","Model evaluation metrics","Imbalanced datasets","Model interpretability and SHAP"]],
+["Deep Learning","Deep Learning",["Neural network fundamentals","Perceptrons and activation functions","Forward propagation","Backpropagation","Loss functions","Optimisers: SGD, Adam and variants","Weight initialisation and regularisation","Batch normalisation and dropout","PyTorch fundamentals","Tensor operations and autograd","Building neural networks from scratch","CNN architectures","RNNs and LSTMs","Attention mechanism","Transformer architecture","Transfer learning","GPU training fundamentals","Distributed training basics"]],
+["NLP & Large Language Models","NLP & LLMs",["Text preprocessing and tokenisation","Word embeddings","Language modelling fundamentals","Attention and self-attention","Transformer internals","Encoder, decoder and encoder-decoder models","BERT and GPT-style architectures","Tokenisation algorithms: BPE and WordPiece","Hugging Face ecosystem","LLM inference and decoding","Prompt engineering","Structured outputs and function calling","LLM APIs and integration","Context windows and context management","Model evaluation and benchmarking","Hallucination analysis and mitigation"]],
+["Generative AI & LLM Engineering","GenAI",["Generative AI fundamentals","Foundation models","Embeddings and semantic search","Vector databases","Retrieval-Augmented Generation (RAG)","Chunking and retrieval strategies","Hybrid search and reranking","RAG evaluation","Fine-tuning fundamentals","PEFT and LoRA","Quantisation","Instruction tuning","Multimodal AI","Vision-language models","Speech and audio AI","Diffusion models fundamentals","LLM serving and inference optimisation"]],
+["AI Agents & Orchestration","Agents",["Agent architecture fundamentals","Tool calling and tool integration","Agent state and memory","Workflow orchestration","LangGraph","Multi-agent systems","Planning and reasoning patterns","Human-in-the-loop systems","Agent evaluation","Guardrails and failure handling","MCP fundamentals and integrations","Agent security and permissions"]],
+["Software Engineering & Backend","Backend",["Git and GitHub","Linux and command line","Data structures in production code","REST APIs","FastAPI","Pydantic and data validation","Databases: PostgreSQL","NoSQL fundamentals","Redis and caching","Authentication and authorisation","Software design principles","Code quality and testing","Concurrency and asynchronous APIs","System design fundamentals"]],
+["MLOps, Cloud & Deployment","MLOps",["Model serialisation and loading","FastAPI model serving","Docker and containers","CI/CD pipelines","Experiment tracking with MLflow or alternatives","Model versioning","Data and model versioning","Cloud fundamentals: AWS, GCP or Azure","Cloud storage and compute","GPU infrastructure basics","Model monitoring and observability","Data and model drift","Model retraining pipelines","Kubernetes fundamentals","Inference optimisation and scalability","Production debugging and reliability"]],
+["AI Safety, Security & Responsible AI","AI Safety",["Data privacy and protection","Bias and fairness","Explainability and transparency","Prompt injection","LLM application security","RAG access control","Adversarial inputs","AI evaluation and reliability","Responsible deployment","Guardrails and content safety"]],
+["Research & Technical Growth","Research",["Reading technical papers","Understanding research methodology","Reproducing published experiments","Benchmarking models","Reading official documentation","Exploring open-source repositories","Contributing to open source","Technical writing","Comparing architectures and trade-offs","Following emerging AI research"]],
+["Professional & Career Skills","Career",["Technical communication","Explaining ML concepts clearly","Project documentation","GitHub portfolio","Writing technical case studies","Resume and project presentation","Technical interview preparation","ML system design interviews","Collaborative development","Problem-solving and debugging"]]
+];
+const STATUS=["Not started","Learning","Practicing","Done"];
+const PLAN=[
+ ["Dec 2026",2026,11,[0],"Foundations"],["Jan 2027",2027,0,[0,1],"Foundations"],["Feb 2027",2027,1,[1,2],"Math + DSA"],
+ ["Mar 2027",2027,2,[2,3],"Data"],["Apr 2027",2027,3,[3,4],"Classical ML"],["May 2027",2027,4,[4,5],"Deep learning"],
+ ["Jun 2027",2027,5,[5,6],"Language models"],["Jul 2027",2027,6,[6,7],"Generative AI"],["Aug 2027",2027,7,[7,8],"Agents"],
+ ["Sep 2027",2027,8,[9,10],"Engineering"],["Oct 2027",2027,9,[11,12],"Safety + research"],["Nov 2027",2027,10,[13],"Interview season"]
+];
+const TARGET=new Date(2027,10,1);
+const LSKEY="road-to-google-v1";
+const key=(s,i)=>s+"."+i;
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+let state={s:{},n:{},d:{},t:0};
+let active=0, saveTimer=null, ref=null, dbReady=false, dbMode=false;
+let calCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+
+function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||"null");if(r&&r.s)state=Object.assign({s:{},n:{},d:{},t:0},r)}catch(e){}}
+function stat(s,i){return state.s[key(s,i)]|0}
+function secCounts(s){const n=SECTIONS[s][2].length;let done=0;for(let i=0;i<n;i++)if(stat(s,i)===3)done++;return{n,done}}
+function totals(){let n=0,c=[0,0,0,0];SECTIONS.forEach((sec,s)=>sec[2].forEach((_,i)=>{n++;c[stat(s,i)]++}));return{n,c}}
+
+function setSync(t){$("sync").textContent=t}
+function scheduleSave(){
+  state.t=Date.now();
+  try{localStorage.setItem(LSKEY,JSON.stringify(state))}catch(e){}
+  setSync(dbMode?"Saving…":"Saved on this device");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    if(ref&&dbReady){
+      try{await ref.set({json:JSON.stringify(state),t:state.t});setSync("Saved to your account")}
+      catch(e){setSync("Saved on this device")}
+    }
+  },700);
+}
+
+function greeting(){
+  const h=new Date().getHours();
+  $("greet").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+". Keep going.";
+  const {n,c}=totals();
+  $("lead").textContent="Goal: a Google internship by November 2027. "+c[3]+" of "+n+" skills done.";
+}
+
+
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function renderCalendar(){
+  const y=calCursor.getFullYear(),m=calCursor.getMonth();
+  $("calMonth").textContent=calCursor.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),todayKey=today();
+  let out=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>'<span class="weekday">'+x+'</span>').join("");
+  for(let i=0;i<first;i++)out+='<span class="day out"></span>';
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d),k=dateKey(dt),studied=!!(state.d&&state.d[k]);
+    out+='<button type="button" class="day'+(studied?" studied":"")+(k===todayKey?" today":"")+'" data-calday="'+k+'" aria-pressed="'+studied+'" title="'+(studied?"Studied":"Not marked")+'">'+d+'</button>';
+  }
+  $("calendar").innerHTML=out;
+}
+function renderHeatmap(){
+  const end=new Date();end.setHours(0,0,0,0);
+  const start=new Date(end);start.setDate(start.getDate()-363);
+  start.setDate(start.getDate()-start.getDay());
+  const months=[],cells=[];
+  let d=new Date(start),lastMonth=-1,activeDays=0;
+  while(d<=end){
+    const k=dateKey(d),v=(state.d&&state.d[k])||0;
+    if(v)activeDays++;
+    const level=!v?0:v===1?1:v<=3?2:v<=6?3:4;
+    cells.push('<span class="heat-cell '+(level?'l'+level:'')+'" title="'+k+': '+(v?'study activity ('+v+')':'no activity')+'"></span>');
+    if(d.getMonth()!==lastMonth){months.push(d.toLocaleDateString(undefined,{month:"short"}));lastMonth=d.getMonth()}
+    d.setDate(d.getDate()+1);
+  }
+  $("heatmap").innerHTML=cells.join("");
+  $("heatMonths").innerHTML=months.map(x=>'<span>'+x+'</span>').join("");
+  $("heatSummary").textContent=activeDays+" active study days in the last 12 months";
+}
+
+function renderStats(){
+  const {n,c}=totals();
+  const left=Math.max(0,Math.ceil((TARGET-new Date())/86400000));
+  $("days").textContent=left;
+  $("daysSub").textContent="days left. About "+Math.floor(left/7)+" weeks.";
+  const p=Math.round(c[3]/n*100);
+  $("pct").textContent=p+"%";
+  $("pctSub").textContent=c[3]+" of "+n+" skills marked done";
+  $("pctBar").style.width=p+"%";
+  $("split").innerHTML=STATUS.map((l,i)=>"<div><span>"+l+"</span><b>"+c[i]+"</b></div>").join("");
+  // streak
+  const days=state.d||{};
+  let streak=0;const d=new Date();
+  if(!days[today()])d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(days[k]){streak++;d.setDate(d.getDate()-1)}else break}
+  $("streak").textContent=streak;
+  $("streakSub").textContent=streak===1?"day in a row":"days in a row";
+  let dots="";const x=new Date();x.setDate(x.getDate()-13);
+  for(let i=0;i<14;i++){const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");dots+='<i class="'+(days[k]?"on":"")+'" title="'+k+'"></i>';x.setDate(x.getDate()+1)}
+  $("dots").innerHTML=dots;
+  renderCalendar();renderHeatmap();
+  // nav + plan
+  SECTIONS.forEach((sec,s)=>{const {n:nn,done}=secCounts(s);const el=document.querySelector('[data-pc="'+s+'"]');if(el)el.textContent=done+"/"+nn});
+  document.querySelectorAll("[data-mbar]").forEach(el=>{
+    const m=PLAN[+el.dataset.mbar];let tn=0,td=0;m[3].forEach(s=>{const r=secCounts(s);tn+=r.n;td+=r.done});
+    el.style.width=(tn?Math.round(td/tn*100):0)+"%";
+  });
+  const {n:sn,done:sd}=secCounts(active);
+  $("secBar").style.width=Math.round(sd/sn*100)+"%";
+  $("secCount").textContent=sd+" of "+sn+" done";
+  greeting();
+}
+
+function renderNav(){
+  $("nav").innerHTML=SECTIONS.map((sec,s)=>
+    '<button type="button" data-s="'+s+'" aria-current="'+(s===active)+'"><span class="n">'+(s+1)+'</span><span class="t">'+sec[1]+'</span><span class="pc" data-pc="'+s+'"></span></button>').join("");
+}
+function renderPlan(){
+  const now=new Date();
+  $("plan").innerHTML=PLAN.map((m,i)=>{
+    const isNow=now.getFullYear()===m[1]&&now.getMonth()===m[2];
+    return '<div class="mo'+(isNow?" now":"")+'"><div class="tag">Month '+(i+1)+(isNow?" · now":"")+'</div><div class="m">'+m[0]+'</div><div class="hint" style="color:inherit;opacity:.8">'+m[4]+'</div><ul>'+
+      m[3].map(s=>'<li><button type="button" data-go="'+s+'">'+SECTIONS[s][1]+'</button></li>').join("")+'</ul><div class="bar"><i data-mbar="'+i+'" style="width:0"></i></div></div>';
+  }).join("");
+}
+
+function rowHTML(s,i,showSec){
+  const st=stat(s,i);
+  return '<li><button type="button" class="it s'+st+'" data-s="'+s+'" data-i="'+i+'" aria-label="'+SECTIONS[s][2][i].replace(/"/g,"&quot;")+', '+STATUS[st]+'"><span class="ck">'+(st===3?"✓":st===1?"1":st===2?"2":"")+'</span><span class="tx">'+esc(SECTIONS[s][2][i])+(showSec?'<span class="sec">'+esc(SECTIONS[s][1])+'</span>':"")+'</span><span class="pill">'+STATUS[st]+'</span></button></li>';
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderList(){
+  const q=$("q").value.trim().toLowerCase(), f=+$("f").value;
+  let html="",count=0;
+  const searching=q.length>0;
+  const sections=searching?SECTIONS.map((_,s)=>s):[active];
+  sections.forEach(s=>SECTIONS[s][2].forEach((t,i)=>{
+    if(searching&&!t.toLowerCase().includes(q))return;
+    if(f>=0&&stat(s,i)!==f)return;
+    html+=rowHTML(s,i,searching);count++;
+  }));
+  $("items").innerHTML=html;
+  $("empty").hidden=count>0;
+  $("secName").textContent=searching?"Search results":(active+1)+". "+SECTIONS[active][0];
+  $("note").value=state.n[active]||"";
+  $("note").disabled=searching;
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.s===active)));
+}
+
+function setActive(s,scroll){
+  active=s;$("q").value="";renderList();renderStats();
+  if(scroll)$("listH").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+}
+
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("#nav button");
+  if(nav){setActive(+nav.dataset.s,true);return}
+  const go=e.target.closest("[data-go]");
+  if(go){setActive(+go.dataset.go,true);return}
+  const it=e.target.closest(".it");
+  if(it){
+    const s=+it.dataset.s,i=+it.dataset.i,k=key(s,i);
+    const v=(stat(s,i)+1)%4;
+    if(v)state.s[k]=v;else delete state.s[k];
+    const td=today();state.d[td]=(state.d[td]||0)+1;
+    const f=+$("f").value;
+    if(f>=0&&v!==f){renderList()}else{
+      const li=it.closest("li"),tmp=document.createElement("ul");
+      tmp.innerHTML=rowHTML(s,i,$("q").value.trim().length>0);
+      li.replaceWith(tmp.firstChild);
+      const nb=document.querySelector('.it[data-s="'+s+'"][data-i="'+i+'"]');if(nb)nb.focus();
+    }
+    renderStats();scheduleSave();
+  }
+});
+
+$("calPrev").addEventListener("click",()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);renderCalendar()});
+$("calNext").addEventListener("click",()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);renderCalendar()});
+$("calendar").addEventListener("click",e=>{
+  const b=e.target.closest("[data-calday]");if(!b)return;
+  const k=b.dataset.calday;
+  if(state.d[k])delete state.d[k];else state.d[k]=1;
+  renderStats();scheduleSave();
+});
+$("q").addEventListener("input",renderList);
+$("f").addEventListener("change",renderList);
+$("note").addEventListener("input",()=>{state.n[active]=$("note").value;scheduleSave()});
+
+load();renderNav();renderPlan();renderList();renderStats();
+setSync("Saved on this device");
+
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user)return;
+    const id=await user.id();
+    ref=db.collection("data/users/"+id).doc("tracker");
+    dbMode=true;
+    const snap=await ref.get();
+    if(snap.exists){
+      const d=snap.data();let remote=null;
+      try{remote=JSON.parse(d.json)}catch(e){}
+      if(remote&&(remote.t||0)>(state.t||0)){
+        state=Object.assign({s:{},n:{},d:{},t:0},remote);
+        try{localStorage.setItem(LSKEY,JSON.stringify(state))}catch(e){}
+        renderList();renderStats();
+      }
+    }
+    dbReady=true;
+    setSync("Saved to your account");
+    if(state.t&&(!snap.exists))scheduleSave();
+  }catch(e){dbMode=false;setSync("Saved on this device")}
+})();
+</script>
+
+</body></html>
